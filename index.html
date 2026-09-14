@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f45d35">
+  <meta name="description" content="Save, cook, favorite, and share delicious recipes.">
+  <meta property="og:title" content="David's Recipe Book">
+  <meta property="og:description" content="Simple recipes for everyday cooking.">
+  <title>David's Recipe Book</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Recipe Book home"><span class="logo">D</span><span>Recipe Book</span></a>
+    <div class="top-actions">
+      <button class="icon-btn install-btn hidden" id="installBtn" aria-label="Install app"><span>↓</span></button>
+      <button class="share-btn" id="shareAppBtn"><span>↗</span> Share</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">COOK SOMETHING GOOD</span>
+        <h1>Recipes made <em>simple.</em></h1>
+        <p>Everyday meals, family favorites, and your own recipes—all in one beautiful cookbook.</p>
+        <div class="hero-buttons">
+          <button class="primary" data-action="browse">Explore recipes <span>→</span></button>
+          <button class="secondary" data-action="add">＋ Add my recipe</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="plate">🍜</span><span class="leaf leaf1">🌿</span><span class="leaf leaf2">🍋</span>
+        <div class="recipe-note"><b>Tonight's pick</b><span>Khmer Beef Lok Lak</span><small>25 min · Easy</small></div>
+      </div>
+    </section>
+
+    <section class="discover" id="recipesSection">
+      <div class="section-heading">
+        <div><span class="eyebrow">FIND YOUR FAVORITE</span><h2>What are you craving?</h2></div>
+        <button class="text-btn" data-action="view-all">View all <span>→</span></button>
+      </div>
+      <div class="search-wrap">
+        <span>⌕</span><input id="searchInput" type="search" placeholder="Search recipes or ingredients…" autocomplete="off">
+        <button id="clearSearch" class="clear hidden" aria-label="Clear search">×</button>
+      </div>
+      <div class="chips" id="categoryChips" aria-label="Recipe categories"></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+      <div class="empty hidden" id="emptyState"><span>🥣</span><h3>No recipes found</h3><p>Try another search or add your own recipe.</p><button class="primary" data-action="add">Add a recipe</button></div>
+    </section>
+
+    <section class="favorites-section hidden" id="favoritesSection">
+      <div class="section-heading"><div><span class="eyebrow">SAVED FOR LATER</span><h2>My favorites</h2></div></div>
+      <div class="recipe-grid" id="favoriteGrid"></div>
+      <div class="empty hidden" id="favoriteEmpty"><span>♡</span><h3>No favorites yet</h3><p>Tap the heart on a recipe to save it here.</p></div>
+    </section>
+
+    <section class="shopping-section hidden" id="shoppingSection">
+      <div class="section-heading">
+        <div><span class="eyebrow">READY FOR THE STORE</span><h2>Shopping list</h2></div>
+        <button class="text-btn danger" id="clearListBtn">Clear all</button>
+      </div>
+      <div class="shopping-card">
+        <div class="shopping-progress"><span id="shoppingCount">0 items</span><small>Tap an item when it is in your cart</small></div>
+        <div id="shoppingList"></div>
+        <div class="empty" id="shoppingEmpty"><span>🛒</span><h3>Your list is empty</h3><p>Open a recipe and add its ingredients.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" data-action="add" aria-label="Add recipe">＋</button>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="active" data-page="home"><span>⌂</span><small>Home</small></button>
+    <button data-page="recipes"><span>▦</span><small>Recipes</small></button>
+    <button data-page="favorites"><span>♡</span><small>Favorites</small></button>
+    <button data-page="shopping"><span>🛒</span><small>Shopping</small><i id="cartBadge" class="badge hidden">0</i></button>
+  </nav>
+
+  <dialog id="recipeDialog" class="recipe-dialog">
+    <button class="dialog-close" data-close="recipeDialog" aria-label="Close">×</button>
+    <div id="recipeDetail"></div>
+  </dialog>
+
+  <dialog id="addDialog" class="add-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">YOUR COOKBOOK</span><h2>Add a recipe</h2></div><button class="dialog-close static" data-close="addDialog" aria-label="Close">×</button></div>
+    <form id="recipeForm">
+      <label>Recipe name<input required name="name" maxlength="70" placeholder="Example: Mom's chicken soup"></label>
+      <div class="form-row">
+        <label>Category<select name="category"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Khmer</option><option>Dessert</option><option>Healthy</option></select></label>
+        <label>Cooking time<input required name="time" maxlength="20" placeholder="30 min"></label>
+      </div>
+      <label>Ingredients <small>one ingredient per line</small><textarea required name="ingredients" rows="6" placeholder="2 chicken breasts&#10;1 cup rice&#10;1 tablespoon oil"></textarea></label>
+      <label>Directions <small>one step per line</small><textarea required name="steps" rows="6" placeholder="Prepare the ingredients.&#10;Heat the pan.&#10;Cook and serve."></textarea></label>
+      <button class="primary full" type="submit">Save recipe</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
